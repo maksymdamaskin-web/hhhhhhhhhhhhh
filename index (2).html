@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKID ROW | Oficiálny Fanúšikovský Portál – História, Zostava a Diskografia</title>
+    <meta name="description" content="Kompletný slovenský sprievodca americkou heavy metalovou a hard rockovou legendou Skid Row – história od roku 1986, zostava, diskografia a najväčšie hity.">
+
+    <!-- Google Fonts: Metal Mania pre výrazný 80s metalový nadpis, Oswald pre podnadpisy a Montserrat/Inter pre čitateľný text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Metal+Mania&family=Montserrat:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome ikony pre hudobné nástroje, prehrávač a sociálne siete -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* =====================================================================
+           1. DIZAJNOVÉ PREMENNÉ (80s HEAVY METAL & GLAM ROCK PALETA)
+           ===================================================================== */
+        :root {
+            /* Hlboké čierno-grafitové pozadia */
+            --bg-deep-black: #070709;
+            --bg-graphite: #101015;
+            --bg-section-alt: #13131a;
+
+            /* Kovové povrchy kariet a spoločné tiene */
+            --card-chrome-top: #23232e;
+            --card-chrome-bottom: #15151c;
+            --card-surface: linear-gradient(165deg, var(--card-chrome-top) 0%, var(--card-chrome-bottom) 100%);
+            --card-border: rgba(255, 255, 255, 0.09);
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+            /* Krvavočervené, neónovo oranžové a zlaté akcenty */
+            --crimson: #dc2626;
+            --crimson-dark: #991b1b;
+            --crimson-glow: rgba(220, 38, 38, 0.45);
+            --neon-orange: #f97316;
+            --metallic-gold: #eab308;
+            --fire-gradient: linear-gradient(90deg, var(--crimson) 0%, var(--neon-orange) 100%);
+
+            /* Typografia a farby textu */
+            --text-primary: #f4f4f5;
+            --text-secondary: #d4d4d8;
+            --text-muted: #9ca3af;
+            --font-metal: 'Metal Mania', cursive;
+            --font-heading: 'Oswald', sans-serif;
+            --font-body: 'Montserrat', 'Inter', sans-serif;
+
+            /* Rozmery, zaoblenia a plynulé prechody */
+            --container-max: 1200px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --transition-fast: 0.22s ease;
+            --transition-smooth: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* =====================================================================
+           2. ZÁKLADNÝ RESET A GLOBÁLNE ŠTÝLY
+           ===================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 84px;
+            background-color: var(--bg-deep-black);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.65;
+        }
+
+        body {
+            background-color: var(--bg-deep-black);
+            /* Jemná diagonálna kovová textúra pozadia */
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.14) 0%, transparent 55%),
+                repeating-linear-gradient(
+                    45deg,
+                    rgba(255, 255, 255, 0.012) 0px,
+                    rgba(255, 255, 255, 0.012) 2px,
+                    transparent 2px,
+                    transparent 8px
+                );
+            color: var(--text-primary);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul, ol {
+            list-style: none;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* =====================================================================
+           3. NAVIGAČNÁ LIŠTA (<nav>) A BURGER MENU
+           ===================================================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(7, 7, 9, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(220, 38, 38, 0.35);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.85);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 76px;
+        }
+
+        /* Chrómovo-ohnivé logo kapely */
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-family: var(--font-metal);
+            font-size: 2.15rem;
+            letter-spacing: 0.08em;
+            background: linear-gradient(180deg, #ffffff 0%, #d4d4d8 48%, #71717a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 8px rgba(220, 38, 38, 0.5));
+            transition: transform var(--transition-fast), filter var(--transition-fast);
+        }
+
+        .brand-logo:hover {
+            transform: scale(1.03);
+            filter: drop-shadow(0 0 14px rgba(249, 115, 22, 0.8));
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.75rem;
+        }
+
+        .nav-links a {
+            position: relative;
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-secondary);
+            padding: 0.35rem 0;
+            transition: color var(--transition-fast);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background: var(--fire-gradient);
+            transition: width var(--transition-fast);
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.nav-cta {
+            padding: 0.5rem 1.15rem;
+            border-radius: 8px;
+            background: rgba(220, 38, 38, 0.16);
+            border: 1px solid var(--crimson);
+            color: #fca5a5;
+        }
+
+        .nav-links a.nav-cta::after {
+            display: none;
+        }
+
+        .nav-links a.nav-cta:hover {
+            background: var(--crimson);
+            color: #ffffff;
+            box-shadow: 0 0 18px var(--crimson-glow);
+        }
+
+        /* Tlačidlo mobilného burger menu (predvolene skryté na desktope) */
+        .burger-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--bg-graphite);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            transition: border-color var(--transition-fast), color var(--transition-fast);
+        }
+
+        .burger-btn:hover {
+            border-color: var(--crimson);
+            color: var(--crimson);
+        }
+
+        /* Mobilné rozbaľovacie menu */
+        .mobile-drawer {
+            display: none;
+            background: #0d0d12;
+            border-top: 1px solid var(--card-border);
+            border-bottom: 2px solid var(--crimson);
+            padding: 1rem 1.5rem 1.5rem;
+        }
+
+        .mobile-drawer.open {
+            display: block;
+        }
+
+        .mobile-drawer ul {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .mobile-drawer a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-secondary);
+            transition: background var(--transition-fast), color var(--transition-fast);
+        }
+
+        .mobile-drawer a:hover {
+            background: rgba(220, 38, 38, 0.18);
+            color: #ffffff;
+        }
+
+        /* =====================================================================
+           4. HERO SEKCIA (<header id="hero">)
+           ===================================================================== */
+        .hero-section {
+            position: relative;
+            min-height: 92vh;
+            display: flex;
+            align-items: center;
+            padding: 7.5rem 0 4.5rem;
+            border-bottom: 1px solid rgba(220, 38, 38, 0.3);
+            background:
+                radial-gradient(ellipse at 50% 35%, rgba(220, 38, 38, 0.24) 0%, rgba(249, 115, 22, 0.08) 38%, rgba(7, 7, 9, 0.96) 76%);
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 860px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.45rem 1.15rem;
+            border-radius: 999px;
+            background: rgba(16, 16, 21, 0.9);
+            border: 1px solid rgba(234, 179, 8, 0.45);
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--metallic-gold);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--crimson);
+            box-shadow: 0 0 10px var(--crimson);
+            animation: pulseGlow 1.8s infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.55; }
+        }
+
+        .hero-title {
+            font-family: var(--font-metal);
+            font-size: clamp(4.2rem, 11vw, 8.2rem);
+            line-height: 0.95;
+            letter-spacing: 0.06em;
+            background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 45%, #a1a1aa 75%, #dc2626 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 8px 28px rgba(220, 38, 38, 0.45));
+            margin-bottom: 1rem;
+        }
+
+        .hero-tagline {
+            font-family: var(--font-heading);
+            font-size: clamp(1.2rem, 3vw, 1.85rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--neon-orange);
+            text-shadow: 0 2px 14px rgba(249, 115, 22, 0.35);
+            margin-bottom: 1.35rem;
+        }
+
+        .hero-description {
+            max-width: 680px;
+            margin: 0 auto 2.25rem;
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3.25rem;
+        }
+
+        /* Tlačidlá v 80s rock/metal štýle */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.95rem 2rem;
+            border-radius: var(--radius-md);
+            background: var(--fire-gradient);
+            color: #ffffff;
+            font-family: var(--font-heading);
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            box-shadow: 0 8px 25px var(--crimson-glow);
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.1);
+            box-shadow: 0 12px 32px rgba(249, 115, 22, 0.55);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.95rem 2rem;
+            border-radius: var(--radius-md);
+            background: var(--card-surface);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: var(--text-primary);
+            font-family: var(--font-heading);
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            transition: transform var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            border-color: var(--metallic-gold);
+            color: var(--metallic-gold);
+        }
+
+        /* Prehľad štatistík v Hero sekcii */
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            max-width: 720px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-box {
+            padding: 0.85rem;
+            border-radius: var(--radius-md);
+            background: rgba(16, 16, 21, 0.65);
+            border: 1px solid var(--card-border);
+        }
+
+        .stat-value {
+            display: block;
+            font-family: var(--font-metal);
+            font-size: 2rem;
+            color: var(--metallic-gold);
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-family: var(--font-heading);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+        }
+
+        /* =====================================================================
+           5. SPOLOČNÉ ŠTÝLY SEKCIÍ A KOVOVÝCH KARIET
+           ===================================================================== */
+        .section-block {
+            padding: 5.5rem 0;
+        }
+
+        .section-alt {
+            background-color: var(--bg-section-alt);
+            border-top: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 740px;
+            margin: 0 auto 3.25rem;
+        }
+
+        .section-kicker {
+            display: inline-block;
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--neon-orange);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.1rem, 4.5vw, 3.1rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #ffffff;
+            line-height: 1.15;
+            margin-bottom: 0.85rem;
+        }
+
+        .section-title span {
+            color: var(--crimson);
+        }
+
+        .section-divider {
+            width: 84px;
+            height: 4px;
+            border-radius: 999px;
+            background: var(--fire-gradient);
+            margin: 0 auto 1.1rem;
+            box-shadow: 0 0 12px var(--crimson-glow);
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        /* Zjednotený základ kovových kariet pre celú stránku */
+        .chrome-card,
+        .member-card,
+        .album-card,
+        .video-hit-card {
+            background: var(--card-surface);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--card-shadow);
+            transition: transform var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+        }
+
+        .chrome-card:hover,
+        .member-card:hover,
+        .video-hit-card:hover,
+        .video-hit-card.is-playing {
+            transform: translateY(-5px);
+            border-color: var(--crimson);
+            box-shadow: 0 14px 36px var(--crimson-glow), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        }
+
+        /* =====================================================================
+           6. HISTÓRIA KAPELY (#historia) – DVOJSTĹPCOVÝ TEXTOVÝ PREHĽAD
+           ===================================================================== */
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+            align-items: stretch;
+        }
+
+        .chrome-card {
+            padding: 2.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-top: 3px solid var(--crimson);
+        }
+
+        .chrome-card.accent-gold-top {
+            border-top-color: var(--metallic-gold);
+        }
+
+        .card-top-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .era-pill {
+            display: inline-block;
+            padding: 0.35rem 0.9rem;
+            border-radius: 8px;
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .era-pill-red {
+            background: rgba(220, 38, 38, 0.18);
+            border: 1px solid rgba(220, 38, 38, 0.45);
+            color: #fca5a5;
+        }
+
+        .era-pill-gold {
+            background: rgba(234, 179, 8, 0.16);
+            border: 1px solid rgba(234, 179, 8, 0.45);
+            color: #fde047;
+        }
+
+        .history-card-title {
+            font-family: var(--font-heading);
+            font-size: 1.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            color: #ffffff;
+            margin-bottom: 1.1rem;
+        }
+
+        .history-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-size: 0.97rem;
+        }
+
+        .history-text p:last-child {
+            margin-bottom: 0;
+        }
+
+        .history-text strong {
+            color: #ffffff;
+        }
+
+        .history-text em {
+            color: var(--neon-orange);
+            font-style: italic;
+        }
+
+        .milestone-footer {
+            margin-top: 1.75rem;
+            padding-top: 1.1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--metallic-gold);
+        }
+
+        /* =====================================================================
+           7. ČLENOVIA KAPELY (#zostava)
+           ===================================================================== */
+        .era-switcher {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .switcher-group {
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.4rem;
+            padding: 0.4rem;
+            border-radius: var(--radius-md);
+            background: var(--bg-graphite);
+            border: 1px solid var(--card-border);
+        }
+
+        .era-tab-btn {
+            padding: 0.7rem 1.45rem;
+            border-radius: 9px;
+            font-family: var(--font-heading);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--text-muted);
+            transition: all var(--transition-fast);
+        }
+
+        .era-tab-btn:hover {
+            color: #ffffff;
+        }
+
+        .era-tab-btn.active {
+            background: var(--fire-gradient);
+            color: #ffffff;
+            box-shadow: 0 4px 16px var(--crimson-glow);
+        }
+
+        .lineup-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.35rem;
+            align-items: stretch;
+        }
+
+        .member-card {
+            padding: 1.65rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .member-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1.1rem;
+        }
+
+        .member-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(220, 38, 38, 0.16);
+            border: 1px solid rgba(220, 38, 38, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--crimson);
+            font-size: 1.15rem;
+        }
+
+        .member-badge {
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            background: rgba(234, 179, 8, 0.14);
+            border: 1px solid rgba(234, 179, 8, 0.35);
+            font-family: var(--font-heading);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--metallic-gold);
+        }
+
+        .member-name {
+            font-family: var(--font-heading);
+            font-size: 1.45rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-bottom: 0.25rem;
+        }
+
+        .member-role {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--neon-orange);
+            margin-bottom: 0.25rem;
+        }
+
+        .member-years {
+            font-family: var(--font-heading);
+            font-size: 0.8rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.95rem;
+        }
+
+        .member-bio {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            padding-top: 0.85rem;
+        }
+
+        /* =====================================================================
+           8. DISKOGRAFIA (#diskografia) – CSS GRID S ČERVENÝM PODSVIETENÍM
+           ===================================================================== */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.35rem;
+            border-radius: 999px;
+            background: var(--bg-graphite);
+            border: 1px solid var(--card-border);
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--text-secondary);
+            transition: all var(--transition-fast);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--crimson);
+            color: #ffffff;
+        }
+
+        .filter-btn.active {
+            background: var(--crimson);
+            border-color: var(--crimson);
+            color: #ffffff;
+            box-shadow: 0 0 18px var(--crimson-glow);
+        }
+
+        /* Responzívna mriežka albumov */
+        .albums-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.75rem;
+            margin-bottom: 4rem;
+        }
+
+        .album-card {
+            cursor: pointer;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Jemné zväčšenie a výrazné krvavočervené podsvietenie pri hoveri */
+        .album-card:hover {
+            transform: translateY(-6px) scale(1.025);
+            border-color: var(--crimson);
+            box-shadow: 0 16px 40px rgba(220, 38, 38, 0.52), 0 0 22px rgba(220, 38, 38, 0.35);
+        }
+
+        .album-cover-art {
+            position: relative;
+            padding: 1.75rem;
+            min-height: 175px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--card-border);
+            overflow: hidden;
+        }
+
+        .cover-theme-1 { background: linear-gradient(135deg, #450a0a 0%, #18181b 65%, #09090b 100%); }
+        .cover-theme-2 { background: linear-gradient(135deg, #7c2d12 0%, #18181b 65%, #09090b 100%); }
+        .cover-theme-3 { background: linear-gradient(135deg, #3f3f46 0%, #18181b 65%, #09090b 100%); }
+        .cover-theme-4 { background: linear-gradient(135deg, #713f12 0%, #450a0a 60%, #09090b 100%); }
+
+        /* Dekoratívna vinylová platňa v rohu obalu */
+        .vinyl-disc {
+            position: absolute;
+            right: -28px;
+            bottom: -28px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: repeating-radial-gradient(circle, #18181b 0px, #09090b 3px, #27272a 4px);
+            border: 3px solid rgba(255, 255, 255, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.75s ease;
+        }
+
+        .vinyl-disc::after {
+            content: '';
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: var(--crimson);
+            border: 3px solid #09090b;
+        }
+
+        .album-card:hover .vinyl-disc {
+            transform: rotate(90deg) scale(1.06);
+        }
+
+        .album-year-badge {
+            display: inline-block;
+            width: fit-content;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.65);
+            border: 1px solid rgba(249, 115, 22, 0.45);
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--neon-orange);
+            z-index: 2;
+        }
+
+        .album-card-title {
+            font-family: var(--font-metal);
+            font-size: 2rem;
+            letter-spacing: 0.05em;
+            color: #ffffff;
+            text-shadow: 0 3px 12px rgba(0, 0, 0, 0.85);
+            z-index: 2;
+            margin-top: 1.25rem;
+        }
+
+        .album-body {
+            padding: 1.5rem;
+        }
+
+        .album-cert {
+            font-family: var(--font-heading);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--metallic-gold);
+            margin-bottom: 0.6rem;
+        }
+
+        .album-summary {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        .album-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--font-heading);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .album-track-count {
+            color: var(--text-muted);
+        }
+
+        .album-cta {
+            color: var(--crimson);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: color var(--transition-fast);
+        }
+
+        .album-card:hover .album-cta {
+            color: var(--neon-orange);
+        }
+
+        /* =====================================================================
+           9. PREHĽAD NAJVÄČŠÍCH HITOV V RÁMCI DISKOGRAFIE
+           ===================================================================== */
+        .hits-showcase {
+            background: var(--card-surface);
+            border: 1px solid rgba(220, 38, 38, 0.35);
+            border-radius: var(--radius-lg);
+            padding: 2.25rem;
+            box-shadow: var(--card-shadow);
+        }
+
+        .hits-showcase-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .hits-showcase-title {
+            font-family: var(--font-heading);
+            font-size: 1.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #ffffff;
+        }
+
+        .hits-showcase-title i {
+            color: var(--crimson);
+            margin-right: 0.5rem;
+        }
+
+        .hits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 1.35rem;
+        }
+
+        .hit-item {
+            padding: 1.4rem;
+            border-radius: var(--radius-md);
+            background: rgba(11, 11, 15, 0.85);
+            border: 1px solid var(--card-border);
+            border-left: 3px solid var(--crimson);
+            transition: border-color var(--transition-fast), transform var(--transition-fast);
+        }
+
+        .hit-item:hover {
+            transform: translateY(-3px);
+            border-color: var(--neon-orange);
+        }
+
+        .hit-item-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.55rem;
+        }
+
+        .hit-name {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #ffffff;
+        }
+
+        .hit-album-ref {
+            font-family: var(--font-heading);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--metallic-gold);
+        }
+
+        .hit-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* =====================================================================
+           10. VIDEOKLIPY NAJVÄČŠÍCH HITOV (#videoklipy)
+           ===================================================================== */
+        .video-stage-wrapper {
+            background: var(--card-surface);
+            border: 1px solid rgba(220, 38, 38, 0.4);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 14px 40px rgba(0, 0, 0, 0.8);
+        }
+
+        .video-stage-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .now-playing-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #ffffff;
+        }
+
+        .now-playing-label i {
+            color: var(--crimson);
+        }
+
+        /* Responzívny 16:9 kontajner pre YouTube iframe */
+        .responsive-iframe-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: #000000;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .responsive-iframe-box iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .video-hit-card {
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .video-hit-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .video-hit-number {
+            font-family: var(--font-metal);
+            font-size: 2rem;
+            color: var(--crimson);
+            line-height: 1;
+        }
+
+        .video-hit-year {
+            padding: 0.25rem 0.7rem;
+            border-radius: 6px;
+            background: rgba(234, 179, 8, 0.14);
+            border: 1px solid rgba(234, 179, 8, 0.35);
+            font-family: var(--font-heading);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--metallic-gold);
+        }
+
+        .video-hit-title {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-bottom: 0.55rem;
+        }
+
+        .video-hit-desc {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+
+        .video-hit-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .btn-play-embed {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            background: var(--fire-gradient);
+            color: #ffffff;
+            font-family: var(--font-heading);
+            font-size: 0.92rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            transition: filter var(--transition-fast), transform var(--transition-fast);
+        }
+
+        .btn-play-embed:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+        }
+
+        .external-stream-links {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6rem;
+        }
+
+        .btn-stream {
+            padding: 0.6rem 0.75rem;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--card-border);
+            font-family: var(--font-heading);
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-secondary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            transition: all var(--transition-fast);
+        }
+
+        .btn-stream.yt:hover {
+            border-color: #ef4444;
+            color: #fca5a5;
+            background: rgba(239, 68, 68, 0.14);
+        }
+
+        .btn-stream.sp:hover {
+            border-color: #22c55e;
+            color: #86efac;
+            background: rgba(34, 197, 94, 0.14);
+        }
+
+        /* =====================================================================
+           11. MODÁLNE OKNO PRE TRACKLIST ALBUMU
+           ===================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            background: rgba(0, 0, 0, 0.86);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.25rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-dialog {
+            position: relative;
+            width: 100%;
+            max-width: 680px;
+            max-height: 88vh;
+            overflow-y: auto;
+            background: linear-gradient(175deg, var(--card-chrome-top) 0%, #121217 100%);
+            border: 1px solid var(--crimson);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: 0 20px 55px var(--crimson-glow);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.15rem;
+            right: 1.15rem;
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: background var(--transition-fast), color var(--transition-fast);
+        }
+
+        .modal-close:hover {
+            background: var(--crimson);
+            color: #ffffff;
+        }
+
+        .modal-tracks-title {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--neon-orange);
+            margin: 1.5rem 0 0.85rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .tracklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 0.55rem;
+        }
+
+        .track-row {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.55rem 0.85rem;
+            border-radius: 8px;
+            background: rgba(7, 7, 9, 0.75);
+            border: 1px solid var(--card-border);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .track-num {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--crimson);
+            min-width: 1.4rem;
+        }
+
+        /* =====================================================================
+           12. PÄTIČKA STRÁNKY (<footer>)
+           ===================================================================== */
+        .site-footer {
+            background: #050507;
+            border-top: 2px solid rgba(220, 38, 38, 0.45);
+            padding: 4rem 0 2.25rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr;
+            gap: 2.5rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-brand {
+            font-family: var(--font-metal);
+            font-size: 2.25rem;
+            letter-spacing: 0.07em;
+            color: #ffffff;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-about {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            max-width: 380px;
+        }
+
+        .footer-heading {
+            font-family: var(--font-heading);
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--metallic-gold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-nav-list,
+        .footer-social-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .footer-nav-list a,
+        .footer-social-list a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            transition: color var(--transition-fast), transform var(--transition-fast);
+        }
+
+        .footer-nav-list a:hover,
+        .footer-social-list a:hover {
+            color: var(--crimson);
+            transform: translateX(4px);
+        }
+
+        .footer-nav-icon {
+            font-size: 0.72rem;
+            color: var(--crimson);
+        }
+
+        .footer-bottom {
+            padding-top: 1.75rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* =====================================================================
+           13. RESPONZIVITA PRE MOBILNÉ ZARIADENIA (< 768 PX)
+           ===================================================================== */
+        @media (max-width: 767.98px) {
+            /* Skrytie desktopovej navigácie a zobrazenie burger tlačidla */
+            .nav-links {
+                display: none;
+            }
+
+            .burger-btn {
+                display: inline-flex;
+            }
+
+            /* Preskladanie mriežky albumov a hlavných sekcií do jedného stĺpca */
+            .albums-grid,
+            .history-grid,
+            .video-cards-grid,
+            .hits-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 1.35rem;
+            }
+
+            .hero-section {
+                min-height: auto;
+                padding: 6.5rem 0 3.5rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+
+            .section-block {
+                padding: 3.75rem 0;
+            }
+
+            .chrome-card,
+            .hits-showcase,
+            .video-stage-wrapper,
+            .modal-dialog {
+                padding: 1.35rem;
+            }
+
+            .album-card:hover {
+                transform: translateY(-4px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         1. HLAVIČKA A NAVIGÁCIA (<header> & <nav>)
+         ===================================================================== -->
+    <header>
+        <!-- Pevná horná navigačná lišta -->
+        <nav class="navbar" aria-label="Hlavná navigácia">
+            <div class="container nav-inner">
+                <!-- Logo kapely -->
+                <a href="#hero" class="brand-logo" aria-label="Skid Row – návrat na úvod">
+                    <i class="fa-solid fa-bolt" style="font-size: 1.35rem; color: var(--crimson);"></i>
+                    SKID ROW
+                </a>
+
+                <!-- Desktop odkazy (viditeľné od 768 px vyššie) -->
+                <ul class="nav-links">
+                    <li><a href="#hero">Úvod</a></li>
+                    <li><a href="#historia">História</a></li>
+                    <li><a href="#zostava">Zostava</a></li>
+                    <li><a href="#diskografia">Diskografia</a></li>
+                    <li><a href="#videoklipy">Videoklipy</a></li>
+                    <li><a href="#kontakt" class="nav-cta">Odkazy</a></li>
+                </ul>
+
+                <!-- Tlačidlo mobilného burger menu (viditeľné pod 768 px) -->
+                <button id="mobile-menu-btn" type="button" class="burger-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Otvoriť navigačné menu">
+                    <i id="burger-icon" class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+
+            <!-- Mobilný rozbaľovací zoznam odkazov -->
+            <div id="mobile-menu" class="mobile-drawer">
+                <ul>
+                    <li><a href="#hero" class="mobile-link"><span>Úvod</span><i class="fa-solid fa-chevron-right"></i></a></li>
+                    <li><a href="#historia" class="mobile-link"><span>História kapely</span><i class="fa-solid fa-chevron-right"></i></a></li>
+                    <li><a href="#zostava" class="mobile-link"><span>Členovia a Zostava</span><i class="fa-solid fa-chevron-right"></i></a></li>
+                    <li><a href="#diskografia" class="mobile-link"><span>Diskografia a Hity</span><i class="fa-solid fa-chevron-right"></i></a></li>
+                    <li><a href="#videoklipy" class="mobile-link"><span>Videoklipy najväčších hitov</span><i class="fa-solid fa-chevron-right"></i></a></li>
+                    <li><a href="#kontakt" class="mobile-link"><span>Oficiálne odkazy</span><i class="fa-solid fa-chevron-right"></i></a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Hero sekcia s názvom kapely a sloganom -->
+        <section id="hero" class="hero-section">
+            <div class="container hero-content">
+                <div class="hero-badge">
+                    <span class="pulse-dot"></span>
+                    <span>Založené v roku 1986 • Toms River, New Jersey</span>
+                </div>
+
+                <h1 class="hero-title">SKID ROW</h1>
+
+                <p class="hero-tagline">
+                    Surová sila heavy metalu a rebélie z New Jersey
+                </p>
+
+                <p class="hero-description">
+                    Od multiplatinového glam metalového debutu z konca 80. rokov až po nekompromisný heavy metal deväťdesiatych rokov. Skid Row zanechali nezmazateľnú stopu v dejinách rocku s viac ako 20 miliónmi predaných albumov po celom svete.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#diskografia" class="btn-primary">
+                        <i class="fa-solid fa-compact-disc"></i>
+                        Preskúmať Diskografiu
+                    </a>
+                    <a href="#historia" class="btn-secondary">
+                        <i class="fa-solid fa-book-skull"></i>
+                        Príbeh Kapely
+                    </a>
+                </div>
+
+                <!-- Kľúčové štatistiky kapely -->
+                <div class="hero-stats">
+                    <div class="stat-box">
+                        <span class="stat-value">20M+</span>
+                        <span class="stat-label">Predaných albumov</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">#1</span>
+                        <span class="stat-label">Billboard 200 (1991)</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">5×</span>
+                        <span class="stat-label">Platinový debut v USA</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </header>
+
+    <!-- =====================================================================
+         2. HLAVNÝ OBSAH STRÁNKY (<main>)
+         ===================================================================== -->
+    <main>
+        <!-- SEKCIA 1: HISTÓRIA KAPELY (#historia) -->
+        <section id="historia" class="section-block">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Kronika Rock &amp; Rollu</span>
+                    <h2 class="section-title">História <span>Skid Row</span></h2>
+                    <div class="section-divider"></div>
+                    <p class="section-subtitle">
+                        Od klubovej scény v New Jersey cez dobytie svetových rebríčkov až po moderný metalový návrat.
+                    </p>
+                </div>
+
+                <div class="history-grid">
+                    <!-- Článok 1: Éra Sebastiana Bacha -->
+                    <article class="chrome-card">
+                        <div>
+                            <div class="card-top-meta">
+                                <span class="era-pill era-pill-red">1986 – 1996</span>
+                                <i class="fa-solid fa-bolt" style="color: var(--crimson); font-size: 1.25rem;"></i>
+                            </div>
+                            <h3 class="history-card-title">Éra Sebastiana Bacha a raketový vzostup</h3>
+                            <div class="history-text">
+                                <p>
+                                    Skupinu založili v roku <strong>1986</strong> v meste Toms River (New Jersey) basgitarista <strong>Rachel Bolan</strong> a gitarista <strong>Dave „The Snake“ Sabo</strong>. Po príchode gitaristu <strong>Scottiho Hilla</strong> a bubeníka <strong>Roba Affusa</strong> našli v roku 1987 chýbajúci článok – charizmatického kanadského speváka <strong>Sebastiana Bacha</strong> s mimoriadnym hlasovým rozsahom.
+                                </p>
+                                <p>
+                                    V januári 1989 vyšiel eponymný debut <em>Skid Row</em>, ktorý sa stal okamžitým hitom, získal <strong>5-násobnú platinovú platňu</strong> v USA a priniesol hymny „18 and Life“, „I Remember You“ a „Youth Gone Wild“.
+                                </p>
+                                <p>
+                                    O dva roky neskôr kapela pritvrdila a vydala surový metalový album <em>Slave to the Grind</em> (1991). Ten sa zapísal do histórie ako <strong>vôbec prvý heavy metalový album, ktorý v ére systému SoundScan debutoval priamo na 1. mieste amerického rebríčka Billboard 200</strong>. Po vydaní experimentálnejšieho albumu <em>Subhuman Race</em> (1995) eskalovali vnútorné spory, ktoré v roku 1996 viedli k odchodu Bacha a rozpadu klasickej zostavy.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="milestone-footer">
+                            <i class="fa-solid fa-award"></i>
+                            <span>Kľúčový míľnik: Prvý metalový debut na #1 v Billboard 200 (1991)</span>
+                        </div>
+                    </article>
+
+                    <!-- Článok 2: Nová éra a súčasnosť -->
+                    <article class="chrome-card accent-gold-top">
+                        <div>
+                            <div class="card-top-meta">
+                                <span class="era-pill era-pill-gold">1999 – Súčasnosť</span>
+                                <i class="fa-solid fa-fire" style="color: var(--neon-orange); font-size: 1.25rem;"></i>
+                            </div>
+                            <h3 class="history-card-title">Nová éra, návrat ku koreňom a súčasnosť</h3>
+                            <div class="history-text">
+                                <p>
+                                    Zakladajúce jadro kapely (Bolan, Sabo, Hill) v roku <strong>1999</strong> obnovilo činnosť Skid Row. Počas nasledujúcich dvoch dekád sa na poste speváka vystriedali <strong>Johnny Solinger</strong> (nahral albumy <em>Thickskin</em> v roku 2003 a <em>Revolutions per Minute</em> v roku 2006), krátko <strong>Tony Harnell</strong> a neskôr juhoafrický vokalista <strong>ZP Theart</strong> (2016 – 2022).
+                                </p>
+                                <p>
+                                    Veľký reštart nastal v roku <strong>2022</strong> s príchodom švédskeho speváka <strong>Erika Grönwalla</strong>. Výsledkom bol šiesty štúdiový album <em>The Gang's All Here</em>, ktorý kritici aj fanúšikovia označili za najsilnejší počin skupiny od začiatku 90. rokov.
+                                </p>
+                                <p>
+                                    V marci <strong>2024</strong> Erik Grönwall zo zdravotných dôvodov kapelu opustil, aby sa mohol plne sústrediť na rekonvalescenciu po liečbe leukémie. Kapela na vybraných koncertoch vystúpila s hosťujúcou speváčkou <strong>Lzzy Hale</strong> (Halestorm) a zakladajúce trio Sabo – Bolan – Hill naďalej intenzívne pracuje na výbere nového stáleho frontmana.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="milestone-footer">
+                            <i class="fa-solid fa-guitar"></i>
+                            <span>Kľúčový míľnik: Triumfálny návrat s albumom The Gang's All Here (2022)</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKCIA 2: ČLENOVIA A ZOSTAVA (#zostava) -->
+        <section id="zostava" class="section-block section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Tváre a Nástroje</span>
+                    <h2 class="section-title">Zostava <span>Kapely</span></h2>
+                    <div class="section-divider"></div>
+                    <p class="section-subtitle">
+                        Prepínajte medzi legendárnou klasickou zostavou zo zlatej éry a súčasným jadrom kapely.
+                    </p>
+                </div>
+
+                <!-- Interaktívny prepínač zostáv -->
+                <div class="era-switcher">
+                    <div class="switcher-group" role="tablist" aria-label="Výber éry zostavy">
+                        <button id="tab-classic" type="button" role="tab" aria-selected="true" class="era-tab-btn active" onclick="switchEra('classic')">
+                            Klasická zostava (1987 – 1996)
+                        </button>
+                        <button id="tab-current" type="button" role="tab" aria-selected="false" class="era-tab-btn" onclick="switchEra('current')">
+                            Súčasná zostava
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mriežka kariet členov kapely -->
+                <div id="lineup-container" class="lineup-grid"></div>
+            </div>
+        </section>
+
+        <!-- SEKCIA 3: DISKOGRAFIA A NAJVÄČŠIE HITY (#diskografia) -->
+        <section id="diskografia" class="section-block">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Štúdiové Nahrávky</span>
+                    <h2 class="section-title">Hlavná <span>Diskografia</span></h2>
+                    <div class="section-divider"></div>
+                    <p class="section-subtitle">
+                        Filtrujte albumy podľa éry a kliknite na ľubovoľný album pre zobrazenie kompletného zoznamu skladieb.
+                    </p>
+                </div>
+
+                <!-- Filtre albumov -->
+                <div class="filter-bar">
+                    <button type="button" class="filter-btn active" data-filter="all" onclick="filterAlbums('all')">
+                        Všetky albumy (6)
+                    </button>
+                    <button type="button" class="filter-btn" data-filter="bach" onclick="filterAlbums('bach')">
+                        Éra Sebastiana Bacha (1989 – 1995)
+                    </button>
+                    <button type="button" class="filter-btn" data-filter="modern" onclick="filterAlbums('modern')">
+                        Novšia a moderná éra (2003 – 2022)
+                    </button>
+                </div>
+
+                <!-- Responzívna CSS Grid mriežka albumov -->
+                <div id="albums-grid" class="albums-grid"></div>
+
+                <!-- Samostatný blok: Najväčšie hity kapely -->
+                <div class="hits-showcase">
+                    <div class="hits-showcase-header">
+                        <h3 class="hits-showcase-title">
+                            <i class="fa-solid fa-fire-flame-curved"></i>
+                            Najväčšie hity kapely
+                        </h3>
+                        <span class="era-pill era-pill-red">Nesmrteľná rocková klasika</span>
+                    </div>
+
+                    <div class="hits-grid">
+                        <article class="hit-item">
+                            <div class="hit-item-top">
+                                <h4 class="hit-name">1. „18 and Life“</h4>
+                                <span class="hit-album-ref">1989 • Skid Row</span>
+                            </div>
+                            <p class="hit-desc">
+                                Tragický príbeh mladého Rickyho, ktorého mladícka nerozvážnosť privedie k neúmyselnej streľbe a doživotiu. Skladba dosiahla 4. miesto v Billboard Hot 100 a získala zlatú platňu.
+                            </p>
+                        </article>
+
+                        <article class="hit-item">
+                            <div class="hit-item-top">
+                                <h4 class="hit-name">2. „Youth Gone Wild“</h4>
+                                <span class="hit-album-ref">1989 • Skid Row</span>
+                            </div>
+                            <p class="hit-desc">
+                                Burcujúca hymna rebélie a mladíckej slobody, ktorou Skid Row tradične uzatvárajú svoje koncerty po celom svete.
+                            </p>
+                        </article>
+
+                        <article class="hit-item">
+                            <div class="hit-item-top">
+                                <h4 class="hit-name">3. „I Remember You“</h4>
+                                <span class="hit-album-ref">1989 • Skid Row</span>
+                            </div>
+                            <p class="hit-desc">
+                                Jedna z najslávnejších power balád konca 80. rokov, postavená na akustickom úvode a strhujúcich vokálnych výškach Sebastiana Bacha (#6 v USA).
+                            </p>
+                        </article>
+
+                        <article class="hit-item">
+                            <div class="hit-item-top">
+                                <h4 class="hit-name">4. „Monkey Business“</h4>
+                                <span class="hit-album-ref">1991 • Slave to the Grind</span>
+                            </div>
+                            <p class="hit-desc">
+                                Úvodný singel z druhého albumu s ťažkým groovy riffom a ostrou kritikou falošného hudobného biznisu.
+                            </p>
+                        </article>
+
+                        <article class="hit-item">
+                            <div class="hit-item-top">
+                                <h4 class="hit-name">5. „Slave to the Grind“</h4>
+                                <span class="hit-album-ref">1991 • Slave to the Grind</span>
+                            </div>
+                            <p class="hit-desc">
+                                Rýchla, thrashom inšpirovaná metalová smršť, ktorá definitívne potvrdila prechod kapely k tvrdšiemu heavy metalovému zvuku.
+                            </p>
+                        </article>
+
+                        <article class="hit-item">
+                            <div class="hit-item-top">
+                                <h4 class="hit-name">6. „In a Darkened Room“</h4>
+                                <span class="hit-album-ref">1991 • Slave to the Grind</span>
+                            </div>
+                            <p class="hit-desc">
+                                Temná, emotívna metalová balada z druhého štúdiového albumu, ktorá patrí medzi najobľúbenejšie koncertné skladby fanúšikov po celom svete.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKCIA 4: VIDEOKLIPY NAJVÄČŠÍCH HITOV (#videoklipy) -->
+        <section id="videoklipy" class="section-block section-alt">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Oficiálne Video &amp; Audio</span>
+                    <h2 class="section-title">Videoklipy <span>Najväčších Hitov</span></h2>
+                    <div class="section-divider"></div>
+                    <p class="section-subtitle">
+                        Prehrajte si ikonické videoklipy z prelomového roku 1989 priamo v zabudovanom prehrávači alebo ich otvorte na YouTube a Spotify.
+                    </p>
+                </div>
+
+                <!-- Vstavaný 16:9 YouTube prehrávač -->
+                <div class="video-stage-wrapper">
+                    <div class="video-stage-header">
+                        <div class="now-playing-label">
+                            <i class="fa-brands fa-youtube"></i>
+                            <span id="now-playing-title">Práve hrá: Skid Row – 18 and Life (Official Music Video)</span>
+                        </div>
+                        <span class="era-pill era-pill-gold">HD 16:9 Prehrávač</span>
+                    </div>
+
+                    <div class="responsive-iframe-box">
+                        <iframe
+                            id="youtube-embed-player"
+                            src="https://www.youtube.com/embed/Ghd2bkIadG4?rel=0"
+                            title="Skid Row – 18 and Life (Official Music Video)"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+
+                <!-- Karty troch najväčších hitov -->
+                <div class="video-cards-grid">
+                    <!-- Karta 1: 18 and Life -->
+                    <article id="vcard-Ghd2bkIadG4" class="video-hit-card is-playing">
+                        <div>
+                            <div class="video-hit-top">
+                                <span class="video-hit-number">01</span>
+                                <span class="video-hit-year">1989 • #4 Billboard Hot 100</span>
+                            </div>
+                            <h3 class="video-hit-title">18 and Life</h3>
+                            <p class="video-hit-desc">
+                                Dramatický videoklip zachytávajúci osud mladého Rickyho. Najúspešnejší singel kapely v americkom rebríčku Billboard Hot 100.
+                            </p>
+                        </div>
+
+                        <div class="video-hit-actions">
+                            <button type="button" class="btn-play-embed" onclick="loadVideoInPlayer('Ghd2bkIadG4', 'Skid Row – 18 and Life (Official Music Video)')">
+                                <i class="fa-solid fa-play"></i>
+                                Prehrať v prehrávači
+                            </button>
+                            <div class="external-stream-links">
+                                <a href="https://www.youtube.com/watch?v=Ghd2bkIadG4" target="_blank" rel="noopener noreferrer" class="btn-stream yt">
+                                    <i class="fa-brands fa-youtube"></i> YouTube
+                                </a>
+                                <a href="https://open.spotify.com/search/Skid%20Row%2018%20and%20Life" target="_blank" rel="noopener noreferrer" class="btn-stream sp">
+                                    <i class="fa-brands fa-spotify"></i> Spotify
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Karta 2: Youth Gone Wild -->
+                    <article id="vcard-4jpf-eC-X2U" class="video-hit-card">
+                        <div>
+                            <div class="video-hit-top">
+                                <span class="video-hit-number">02</span>
+                                <span class="video-hit-year">1989 • Debutový singel</span>
+                            </div>
+                            <h3 class="video-hit-title">Youth Gone Wild</h3>
+                            <p class="video-hit-desc">
+                                Nespútaná energia ulice, kožené bundy a nekompromisný postoj generácie 80. rokov v oficiálnom videoklipe k prvému singlu kapely.
+                            </p>
+                        </div>
+
+                        <div class="video-hit-actions">
+                            <button type="button" class="btn-play-embed" onclick="loadVideoInPlayer('4jpf-eC-X2U', 'Skid Row – Youth Gone Wild (Official Music Video)')">
+                                <i class="fa-solid fa-play"></i>
+                                Prehrať v prehrávači
+                            </button>
+                            <div class="external-stream-links">
+                                <a href="https://www.youtube.com/watch?v=4jpf-eC-X2U" target="_blank" rel="noopener noreferrer" class="btn-stream yt">
+                                    <i class="fa-brands fa-youtube"></i> YouTube
+                                </a>
+                                <a href="https://open.spotify.com/search/Skid%20Row%20Youth%20Gone%20Wild" target="_blank" rel="noopener noreferrer" class="btn-stream sp">
+                                    <i class="fa-brands fa-spotify"></i> Spotify
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Karta 3: I Remember You -->
+                    <article id="vcard-qJuFTm6cJ-s" class="video-hit-card">
+                        <div>
+                            <div class="video-hit-top">
+                                <span class="video-hit-number">03</span>
+                                <span class="video-hit-year">1989 • #6 Billboard Hot 100</span>
+                            </div>
+                            <h3 class="video-hit-title">I Remember You</h3>
+                            <p class="video-hit-desc">
+                                Emotívny koncertný a príbehový videoklip k nesmrteľnej power balade, ktorá pravidelne rozozvučí desaťtisícové arény.
+                            </p>
+                        </div>
+
+                        <div class="video-hit-actions">
+                            <button type="button" class="btn-play-embed" onclick="loadVideoInPlayer('qJuFTm6cJ-s', 'Skid Row – I Remember You (Official Music Video)')">
+                                <i class="fa-solid fa-play"></i>
+                                Prehrať v prehrávači
+                            </button>
+                            <div class="external-stream-links">
+                                <a href="https://www.youtube.com/watch?v=qJuFTm6cJ-s" target="_blank" rel="noopener noreferrer" class="btn-stream yt">
+                                    <i class="fa-brands fa-youtube"></i> YouTube
+                                </a>
+                                <a href="https://open.spotify.com/search/Skid%20Row%20I%20Remember%20You" target="_blank" rel="noopener noreferrer" class="btn-stream sp">
+                                    <i class="fa-brands fa-spotify"></i> Spotify
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modálne okno pre detail albumu a tracklist -->
+    <div id="album-modal" role="dialog" aria-modal="true" aria-labelledby="modal-album-title" class="modal-backdrop">
+        <div class="modal-dialog">
+            <button id="close-modal-btn" type="button" class="modal-close" aria-label="Zavrieť detail albumu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         3. PÄTIČKA STRÁNKY (<footer>)
+         ===================================================================== -->
+    <footer id="kontakt" class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Stĺpec 1: Odkaz kapely -->
+                <div>
+                    <div class="footer-brand">SKID ROW</div>
+                    <p class="footer-about">
+                        Americká heavy metalová a hard rocková legenda založená v roku 1986 v New Jersey. Hudba postavená na poctivých gitarových riffoch, rebélii a nekompromisnej koncertnej energii.
+                    </p>
+                </div>
+
+                <!-- Stĺpec 2: Rýchla navigácia -->
+                <div>
+                    <h3 class="footer-heading">Navigácia</h3>
+                    <ul class="footer-nav-list">
+                        <li><a href="#hero"><i class="fa-solid fa-chevron-right footer-nav-icon"></i> Úvod (Hero sekcia)</a></li>
+                        <li><a href="#historia"><i class="fa-solid fa-chevron-right footer-nav-icon"></i> História kapely (1986 – súčasnosť)</a></li>
+                        <li><a href="#zostava"><i class="fa-solid fa-chevron-right footer-nav-icon"></i> Klasická a súčasná zostava</a></li>
+                        <li><a href="#diskografia"><i class="fa-solid fa-chevron-right footer-nav-icon"></i> Diskografia a najväčšie hity</a></li>
+                        <li><a href="#videoklipy"><i class="fa-solid fa-chevron-right footer-nav-icon"></i> Videoklipy najväčších hitov</a></li>
+                    </ul>
+                </div>
+
+                <!-- Stĺpec 3: Oficiálne odkazy -->
+                <div>
+                    <h3 class="footer-heading">Oficiálne odkazy</h3>
+                    <ul class="footer-social-list">
+                        <li>
+                            <a href="https://www.skidrow.com" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-solid fa-globe"></i> Oficiálny web SkidRow.com
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.youtube.com/@skidrow" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-brands fa-youtube"></i> Oficiálny YouTube kanál
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://open.spotify.com/artist/4k1ELeJKT1ISyDv8JivPpB" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-brands fa-spotify"></i> Skid Row na Spotify
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.instagram.com/officialskidrow/" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-brands fa-instagram"></i> Oficiálny Instagram
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 Fanúšikovský portál venovaný skupine Skid Row. Všetky práva k hudbe patria autorom a vydavateľstvám.</span>
+                <span>Heavy Metal &amp; Hard Rock • New Jersey, USA</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         4. INTERAKTÍVNY JAVASCRIPT
+         ===================================================================== -->
+    <script>
+        // --- 1. MOBILNÉ BURGER MENU (< 768 PX) ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const burgerIcon = document.getElementById('burger-icon');
+
+        function toggleMobileMenu(forceState) {
+            const isOpen = typeof forceState === 'boolean' ? forceState : !mobileMenu.classList.contains('open');
+            mobileMenu.classList.toggle('open', isOpen);
+            mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+            burgerIcon.className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
+        }
+
+        mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => toggleMobileMenu(false));
+        });
+
+        // --- 2. DÁTA A VYKRESLENIE ZOSTAVY KAPELY ---
+        const lineupData = {
+            classic: [
+                {
+                    name: "Sebastian Bach",
+                    instrument: "Hlavný spev",
+                    years: "1987 – 1996",
+                    badge: "Klasický frontman",
+                    icon: "fa-microphone-lines",
+                    bio: "Charizmatický vokalista s mimoriadnym rozsahom a divokou pódiovou energiou. Naspieval prvé tri kultové štúdiové albumy kapely."
+                },
+                {
+                    name: "Dave „The Snake“ Sabo",
+                    instrument: "Sólová a rytmická gitara, vokály",
+                    years: "1986 – súčasnosť",
+                    badge: "Spoluzakladateľ",
+                    icon: "fa-guitar",
+                    bio: "Zakladajúci člen a hlavný autor ikonických gitarových riffov. Spolu so Scottim Hillom vytvoril nezameniteľný dvojgitarový rukopis Skid Row."
+                },
+                {
+                    name: "Rachel Bolan",
+                    instrument: "Basgitara, sprievodné vokály",
+                    years: "1986 – súčasnosť",
+                    badge: "Spoluzakladateľ",
+                    icon: "fa-music",
+                    bio: "Spoluzakladateľ a hlavný textár skupiny. Do hudby Skid Row vniesol punkovú dravosť a nekompromisný basový základ."
+                },
+                {
+                    name: "Scotti Hill",
+                    instrument: "Sólová a rytmická gitara, vokály",
+                    years: "1987 – súčasnosť",
+                    badge: "Gitarové duo",
+                    icon: "fa-bolt",
+                    bio: "Virtuózny gitarista známy melodickými sólami (napr. v skladbe 18 and Life) aj tvrdými metalovými harmóniami."
+                },
+                {
+                    name: "Rob Affuso",
+                    instrument: "Bicie nástroje, perkusie",
+                    years: "1987 – 1996",
+                    badge: "Klasická rytmika",
+                    icon: "fa-drum",
+                    bio: "Dynamický a technicky precízny bubeník klasickej zostavy, ktorý nahral všetky klasické albumy zlatej éry."
+                }
+            ],
+            current: [
+                {
+                    name: "Rachel Bolan",
+                    instrument: "Basgitara, sprievodné vokály",
+                    years: "1986 – súčasnosť",
+                    badge: "Spoluzakladateľ",
+                    icon: "fa-music",
+                    bio: "Stály pilier, zakladateľ a hlavný skladateľ kapely, ktorý udáva hudobný smer Skid Row už štyri desaťročia."
+                },
+                {
+                    name: "Dave „The Snake“ Sabo",
+                    instrument: "Gitary, sprievodné vokály",
+                    years: "1986 – súčasnosť",
+                    badge: "Spoluzakladateľ",
+                    icon: "fa-guitar",
+                    bio: "Spoluzakladateľ a srdce gitarového zvuku Skid Row, aktívny na každej štúdiovej nahrávke od vzniku skupiny."
+                },
+                {
+                    name: "Scotti Hill",
+                    instrument: "Gitary, sprievodné vokály",
+                    years: "1987 – súčasnosť",
+                    badge: "Stály člen",
+                    icon: "fa-bolt",
+                    bio: "Dlhoročný člen jadra kapely, ktorý spája klasický hard rockový cit s modernou metalovou razanciou."
+                },
+                {
+                    name: "Rob Hammersmith",
+                    instrument: "Bicie nástroje",
+                    years: "2010 – súčasnosť",
+                    badge: "Rytmika",
+                    icon: "fa-drum",
+                    bio: "Najdlhšie slúžiaci bubeník v histórii kapely, ktorý poháňa súčasné turné aj štúdiovú tvorbu."
+                },
+                {
+                    name: "Post speváka",
+                    instrument: "Hlavný spev (hosťujúci vokalisti)",
+                    years: "2024 – súčasnosť",
+                    badge: "Aktuálny stav",
+                    icon: "fa-microphone-lines",
+                    bio: "Po odchode Erika Grönwalla (2022–2024) zo zdravotných dôvodov vystúpila kapela s hosťujúcou speváčkou Lzzy Hale a hľadá nového frontmana."
+                }
+            ]
+        };
+
+        const lineupContainer = document.getElementById('lineup-container');
+
+        function renderLineup(era) {
+            lineupContainer.innerHTML = lineupData[era].map(member => `
+                <article class="member-card">
+                    <div>
+                        <div class="member-header">
+                            <div class="member-icon">
+                                <i class="fa-solid ${member.icon}"></i>
+                            </div>
+                            <span class="member-badge">${member.badge}</span>
+                        </div>
+                        <h3 class="member-name">${member.name}</h3>
+                        <p class="member-role">${member.instrument}</p>
+                        <p class="member-years">Pôsobenie: ${member.years}</p>
+                    </div>
+                    <p class="member-bio">${member.bio}</p>
+                </article>
+            `).join('');
+        }
+
+        window.switchEra = function(era) {
+            const tabClassic = document.getElementById('tab-classic');
+            const tabCurrent = document.getElementById('tab-current');
+
+            tabClassic.classList.toggle('active', era === 'classic');
+            tabClassic.setAttribute('aria-selected', String(era === 'classic'));
+
+            tabCurrent.classList.toggle('active', era === 'current');
+            tabCurrent.setAttribute('aria-selected', String(era === 'current'));
+
+            renderLineup(era);
+        };
+
+        renderLineup('classic');
+
+        // --- 3. DÁTA DISKOGRAFIE, FILTROVANIE A MODÁLNY TRACKLIST ---
+        const albumsData = [
+            {
+                id: "skid-row-1989",
+                title: "Skid Row",
+                year: 1989,
+                era: "bach",
+                theme: "cover-theme-1",
+                certification: "5× Platinová platňa (USA)",
+                summary: "Prelomový debutový album kombinujúci energický hard rock, chytľavé refrény a nesmrteľné power balady.",
+                tracks: ["Big Guns", "Sweet Little Sister", "Can't Stand the Heartache", "Piece of Me", "18 and Life", "Rattlesnake Shake", "Youth Gone Wild", "Here I Am", "Makin' a Mess", "I Remember You", "Midnight / Tornado"]
+            },
+            {
+                id: "slave-to-the-grind-1991",
+                title: "Slave to the Grind",
+                year: 1991,
+                era: "bach",
+                theme: "cover-theme-2",
+                certification: "#1 v rebríčku Billboard 200",
+                summary: "Nekompromisný heavy metalový album, ktorý sa ako prvý metalový titul v ére SoundScan dostal priamo na 1. miesto v USA.",
+                tracks: ["Monkey Business", "Slave to the Grind", "The Threat", "Quicksand Jesus", "Psycho Love", "Get the Fuck Out", "Livin' on a Chain Gang", "Creepshow", "In a Darkened Room", "Riot Act", "Mudkicker", "Wasted Time"]
+            },
+            {
+                id: "subhuman-race-1995",
+                title: "Subhuman Race",
+                year: 1995,
+                era: "bach",
+                theme: "cover-theme-3",
+                certification: "Posledný album so Sebastianom Bachom",
+                summary: "Surový a alternatívnejší album produkovaný Bobom Rockom s dôrazom na hutné, podladené gitarové riffy.",
+                tracks: ["My Enemy", "Firesign", "Bonehead", "Beat Yourself Blind", "Eileen", "Remains to Be Seen", "Subhuman Race", "Frozen", "Into Another", "Face Against My Soul", "Medicine Jar", "Breakin' Down", "Ironwill"]
+            },
+            {
+                id: "thickskin-2003",
+                title: "Thickskin",
+                year: 2003,
+                era: "modern",
+                theme: "cover-theme-3",
+                certification: "Návratový album s Johnnym Solingerom",
+                summary: "Prvý štúdiový počin po osemročnej prestávke, prinášajúci priamočiary hard-rockový zvuk s punkovým nádychom.",
+                tracks: ["New Generation", "Ghost", "Swallow Me (The Real You)", "Born a Beggar", "Thick Is the Skin", "See You Around", "Mouth of Voodoo", "One Light", "I Remember You Two", "Lamb", "Hit the Ground Running"]
+            },
+            {
+                id: "revolutions-per-minute-2006",
+                title: "Revolutions Per Minute",
+                year: 2006,
+                era: "modern",
+                theme: "cover-theme-1",
+                certification: "Piaty štúdiový album",
+                summary: "Nahrávka pod taktovkou producenta Michaela Wagenera spájajúca punkovú dravosť a klasický americký metal.",
+                tracks: ["Disease", "Another Dick in the System", "Pulling My Heart Out from Under Me", "When God Can't Wait", "Shut Up Baby, I Love You", "Strength", "White Trash", "You Lie", "Nothing", "Love Is Dead", "Let It Ride"]
+            },
+            {
+                id: "the-gangs-all-here-2022",
+                title: "The Gang's All Here",
+                year: 2022,
+                era: "modern",
+                theme: "cover-theme-4",
+                certification: "Triumfálny návrat s Erikom Grönwallom",
+                summary: "Šiesty štúdiový album, ktorý kritici aj fanúšikovia označili za najlepší album kapely od čias Slave to the Grind.",
+                tracks: ["Hell or High Water", "The Gang's All Here", "Not Dead Yet", "Time Bomb", "Resurrected", "Nowhere Fast", "When the Lights Come On", "Tear It Down", "October's Song", "World's on Fire"]
+            }
+        ];
+
+        const albumsGrid = document.getElementById('albums-grid');
+        const albumModal = document.getElementById('album-modal');
+        const modalContent = document.getElementById('modal-content');
+
+        function renderAlbums(filter = 'all') {
+            const list = filter === 'all' ? albumsData : albumsData.filter(album => album.era === filter);
+
+            albumsGrid.innerHTML = list.map(album => `
+                <article class="album-card" tabindex="0" role="button" aria-label="Zobraziť skladby albumu ${album.title}" onclick="openAlbumModal('${album.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAlbumModal('${album.id}');}">
+                    <div>
+                        <div class="album-cover-art ${album.theme}">
+                            <span class="album-year-badge">${album.year}</span>
+                            <h3 class="album-card-title">${album.title}</h3>
+                            <div class="vinyl-disc" aria-hidden="true"></div>
+                        </div>
+                        <div class="album-body">
+                            <p class="album-cert">${album.certification}</p>
+                            <p class="album-summary">${album.summary}</p>
+                        </div>
+                    </div>
+                    <div class="album-footer">
+                        <span class="album-track-count">${album.tracks.length} skladieb</span>
+                        <span class="album-cta">
+                            Tracklist <i class="fa-solid fa-arrow-right"></i>
+                        </span>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        window.filterAlbums = function(filter) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.filter === filter);
+            });
+            renderAlbums(filter);
+        };
+
+        window.openAlbumModal = function(albumId) {
+            const album = albumsData.find(a => a.id === albumId);
+            if (!album) return;
+
+            modalContent.innerHTML = `
+                <span class="era-pill era-pill-red" style="margin-bottom: 0.75rem;">
+                    ${album.year} • ${album.certification}
+                </span>
+                <h3 id="modal-album-title" style="font-family: var(--font-metal); font-size: 2.5rem; letter-spacing: 0.05em; color: #ffffff; margin-bottom: 0.65rem;">
+                    ${album.title}
+                </h3>
+                <p style="color: var(--text-secondary); font-size: 0.96rem;">
+                    ${album.summary}
+                </p>
+                <h4 class="modal-tracks-title">Zoznam skladieb (${album.tracks.length})</h4>
+                <ol class="tracklist-grid">
+                    ${album.tracks.map((track, index) => `
+                        <li class="track-row">
+                            <span class="track-num">${index + 1}.</span>
+                            <span>${track}</span>
+                        </li>
+                    `).join('')}
+                </ol>
+            `;
+
+            albumModal.classList.add('open');
+        };
+
+        function closeAlbumModal() {
+            albumModal.classList.remove('open');
+        }
+
+        document.getElementById('close-modal-btn').addEventListener('click', closeAlbumModal);
+
+        albumModal.addEventListener('click', (e) => {
+            if (e.target === albumModal) {
+                closeAlbumModal();
+            }
+        });
+
+        renderAlbums('all');
+
+        // --- 4. KLÁVESOVÉ OVLÁDANIE MODÁLU A YOUTUBE PREHRÁVAČ ---
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (albumModal.classList.contains('open')) closeAlbumModal();
+                if (mobileMenu.classList.contains('open')) toggleMobileMenu(false);
+            }
+        });
+
+        window.loadVideoInPlayer = function(videoId, videoTitle) {
+            const player = document.getElementById('youtube-embed-player');
+            const label = document.getElementById('now-playing-title');
+
+            player.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+            player.title = videoTitle;
+            label.textContent = `Práve hrá: ${videoTitle}`;
+
+            document.querySelectorAll('.video-hit-card').forEach(card => {
+                card.classList.remove('is-playing');
+            });
+
+            const activeCard = document.getElementById(`vcard-${videoId}`);
+            if (activeCard) {
+                activeCard.classList.add('is-playing');
+            }
+
+            document.getElementById('videoklipy').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+    </script>
+</body>
+</html>
